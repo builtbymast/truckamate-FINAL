@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0c1220;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ambient light — subtle amber & indigo glows behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(245, 158, 11, 0.09), transparent 60%),
+    radial-gradient(800px 600px at -10% 30%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(245, 158, 11, 0.05), transparent 60%);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(30, 41, 59, 0.42);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.glass-strong {
+  background: rgba(16, 24, 40, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+}
+
+/* Gradient brand text */
+.grad-text {
+  background: linear-gradient(100deg, #fbbf24 0%, #f59e0b 45%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Amber glow accents */
+.glow-amber { box-shadow: 0 0 24px rgba(245, 158, 11, 0.35), 0 0 60px rgba(245, 158, 11, 0.12); }
+.glow-ring { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 6px 24px rgba(245, 158, 11, 0.18); }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@keyframes road-dash {
+  to { stroke-dashoffset: -48; }
+}
+.road-dash { animation: road-dash 1.6s linear infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-line {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.55), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes gauge-in {
+  from { stroke-dashoffset: 260; }
+}
+.gauge-arc { transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+@keyframes slide-up {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-up { animation: slide-up 0.35s ease-out both; }
+
+.tap-big { min-height: 52px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Map pins & popups ─── */
+.tm-pin {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #0e1526;
+  border: 2.5px solid #f59e0b;
+  border-radius: 50% 50% 50% 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+.leaflet-popup-content-wrapper {
+  background: #101828 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #334155;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6) !important;
+}
+.leaflet-popup-tip { background: #101828 !important; border: 1px solid #334155; }
+.leaflet-popup-close-button { color: #64748b !important; font-size: 18px !important; }
+.tm-pop { font-size: 12.5px; line-height: 1.5; min-width: 170px; }
+.tm-pop b { color: #fff; font-size: 13px; }
+.tm-pop .tm-dim { color: #94a3b8; font-size: 11px; }
+.tm-pop a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
+.leaflet-control-zoom a {
+  background: #101828 !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(12, 18, 32, 0.8) !important;
+  color: #475569 !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a { color: #64748b !important; }
