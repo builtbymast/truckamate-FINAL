@@ -34,6 +34,7 @@ const en: Dict = {
   workIn24: "Work in last 24 hrs",
   breakOverdue: "BREAK OVERDUE — pull up now, mate",
   limitClose: "Getting close — plan your break",
+  stillOnDuty: "Still on duty? You've been working {h}h. Tap Start Rest or Off Duty if you forgot.",
   allGood: "You're travelling well",
   standardHours: "Standard Hours",
   bfmHours: "BFM",

@@ -7,8 +7,16 @@ export type RulesetKey = keyof typeof RULESETS;
 const KEY = "tm_fatigue_events";
 const RS_KEY = "tm_ruleset";
 
+const EV_TYPES: EvType[] = ["work", "rest", "off"];
+
+// No saved events (first load) => status "off"; nothing counts until Start Work pushes a "work" event.
+// Malformed storage (e.g. a bad cloud pull) is dropped rather than treated as on-duty.
 export function loadEvents(): Ev[] {
-  try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((e): e is Ev => e && typeof e.t === "number" && EV_TYPES.includes(e.type));
+  } catch { return []; }
 }
 export function saveEvents(evs: Ev[]) {
   localStorage.setItem(KEY, JSON.stringify(evs.slice(-500)));
@@ -26,6 +34,8 @@ export interface Stats {
   workIn24Ms: number;         // total work in trailing 24h
   msToBreak: number;          // time of work remaining before 15-min break due
   msLeft24: number;           // work time remaining in 24h window
+  onDutyRunMs: number;        // time ON DUTY since the last rest/off event (0 if not on duty)
+  stillOnDuty: boolean;       // onDutyRunMs exceeds the ruleset's reminder threshold (display only)
 }
 
 const M15 = 15 * 60 * 1000;
@@ -57,8 +67,19 @@ export function computeStats(events: Ev[], now: number, ruleset: RulesetKey): St
     if (b > a) w24 += b - a;
   }
 
+  // Start of the current unbroken work run: walk back over trailing "work" events.
+  // Read-only — recorded events are never edited or removed here.
+  let onDutyRunMs = 0;
+  if (status === "work") {
+    let i = events.length - 1;
+    while (i > 0 && events[i - 1].type === "work") i--;
+    onDutyRunMs = Math.max(0, now - events[i].t);
+  }
+
   return {
     status,
+    onDutyRunMs,
+    stillOnDuty: onDutyRunMs > rs.stillOnDutyAfterMin * 60000,
     workSinceBreakMs: acc,
     workIn24Ms: w24,
     msToBreak: rs.firstBreakAfterMin * 60000 - acc,

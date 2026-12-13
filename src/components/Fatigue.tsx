@@ -3,6 +3,7 @@ import { Lang, t } from "../i18n";
 import { SectionHead } from "../App";
 import { STANDARD_SOLO, BFM_SOLO, FATIGUE_NOTES, RULESETS } from "../data";
 import { loadEvents, saveEvents, loadRuleset, saveRuleset, computeStats, fmtDur, Ev, RulesetKey } from "../fatigueStore";
+import StillOnDutyBanner from "./StillOnDutyBanner";
 
 export default function Fatigue({ lang }: { lang: Lang }) {
   const tr = (k: string) => t(lang, k);
@@ -53,6 +54,8 @@ export default function Fatigue({ lang }: { lang: Lang }) {
           </button>
         ))}
       </div>
+
+      <StillOnDutyBanner stats={stats} tr={tr} />
 
       {/* Status banner */}
       <div className={`border-2 rounded-2xl px-4 py-3 mb-4 font-bold flex items-center gap-3 ${banner.cls}`}>

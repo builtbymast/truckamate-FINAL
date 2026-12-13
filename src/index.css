@@ -109,6 +109,10 @@ body::before {
   border-radius: 50% 50% 50% 4px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
 }
+/* Dark theme for OSM tiles — filter applies to the tile layer only, not markers/popups */
+.tm-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
 .leaflet-popup-content-wrapper {
   background: #101828 !important;
   color: #e2e8f0 !important;

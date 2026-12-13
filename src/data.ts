@@ -33,8 +33,9 @@ export const FATIGUE_NOTES = [
 
 // Simplified live-tracker parameters
 export const RULESETS = {
-  standard: { label: "Standard Hours (solo)", firstBreakAfterMin: 315, firstBreakWindowMin: 330, maxWorkIn24Min: 720 },
-  bfm: { label: "BFM (solo)", firstBreakAfterMin: 360, firstBreakWindowMin: 375, maxWorkIn24Min: 840 },
+  // stillOnDutyAfterMin: unbroken ON DUTY time before the "forgot to change status?" reminder shows
+  standard: { label: "Standard Hours (solo)", firstBreakAfterMin: 315, firstBreakWindowMin: 330, maxWorkIn24Min: 720, stillOnDutyAfterMin: 720 },
+  bfm: { label: "BFM (solo)", firstBreakAfterMin: 360, firstBreakWindowMin: 375, maxWorkIn24Min: 840, stillOnDutyAfterMin: 840 },
 } as const;
 
 // ─── Mass & dimension limits ────────────────────────────────────────────────

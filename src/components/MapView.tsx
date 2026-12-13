@@ -55,9 +55,11 @@ export default function MapView({ lang }: { lang: Lang }) {
     if (!divRef.current || mapRef.current) return;
     const map = L.map(divRef.current, { zoomControl: true, attributionControl: true })
       .setView([-28.5, 134.5], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      maxZoom: 18,
+    // OSM standard tiles; darkened via CSS filter on .tm-tiles (tile layer only, markers unaffected)
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      className: "tm-tiles",
     }).addTo(map);
 
     // Rest stops

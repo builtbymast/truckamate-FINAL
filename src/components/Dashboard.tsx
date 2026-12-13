@@ -3,6 +3,7 @@ import { Lang, t } from "../i18n";
 import { Tab } from "../App";
 import { FUEL_CITIES, FUEL_ASOF, RULESETS } from "../data";
 import { loadEvents, loadRuleset, computeStats, fmtDur } from "../fatigueStore";
+import StillOnDutyBanner from "./StillOnDutyBanner";
 
 export default function Dashboard({ lang, go }: { lang: Lang; go: (t: Tab) => void }) {
   const tr = (k: string) => t(lang, k);
@@ -65,6 +66,9 @@ export default function Dashboard({ lang, go }: { lang: Lang; go: (t: Tab) => vo
           </div>
         </div>
       </div>
+
+      {/* Forgot-to-change-status reminder; opens Hours, where Start Rest / Off Duty live */}
+      <StillOnDutyBanner stats={stats} tr={tr} onClick={() => go("fatigue")} />
 
       {/* Quick glance */}
       <h3 className="text-xs font-black tracking-widest text-slate-500 mb-3">{tr("quickGlance").toUpperCase()}</h3>
