@@ -26,6 +26,10 @@ const NAV: { id: Tab; key: string; icon: string }[] = [
   { id: "check", key: "navCheck", icon: "✅" },
 ];
 
+// Mobile bottom nav: max 5 slots (CLAUDE.md §6). The rest live under "More".
+const MOBILE_MAIN: Tab[] = ["home", "map", "alerts", "fatigue"];
+const MOBILE_MORE = NAV.filter((n) => !MOBILE_MAIN.includes(n.id));
+
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("tm_lang") as Lang) || "en");
   const [tab, setTab] = useState<Tab>("home");
@@ -33,12 +37,23 @@ export default function App() {
   const [langOpen, setLangOpen] = useState(false);
   const [session, setSession] = useState<Session | null>(getSession);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const dir = LANGS.find((l) => l.code === lang)?.dir ?? "ltr";
   useEffect(() => {
     document.documentElement.dir = dir;
     localStorage.setItem("tm_lang", lang);
   }, [lang, dir]);
+
+  // Close the "More" sheet with Escape (keyboard and switch-access users)
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [moreOpen]);
+
+  const go = (next: Tab) => { setTab(next); setMoreOpen(false); };
 
   const tr = (k: string) => t(lang, k);
 
@@ -82,7 +97,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0c1220] text-slate-200 pb-24 md:pb-8" dir={dir}>
+    <div className="min-h-screen bg-[#0c1220] text-slate-200 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8" dir={dir}>
       {/* Top bar */}
       <header className="sticky top-0 z-40 glass-strong border-b border-slate-800/60">
         <div className="h-[2px] w-full shimmer-line" />
@@ -101,6 +116,7 @@ export default function App() {
               <button
                 key={n.id}
                 onClick={() => setTab(n.id)}
+                aria-current={tab === n.id ? "page" : undefined}
                 className={`px-3 py-2 rounded-xl text-sm font-bold transition ${
                   tab === n.id ? "bg-amber-500 text-slate-900 glow-amber" : "text-slate-400 hover:text-amber-300 hover:bg-slate-800/70"
                 }`}
@@ -170,19 +186,83 @@ export default function App() {
         <Account lang={lang} session={session} onSession={setSession} onClose={() => setAccountOpen(false)} />
       )}
 
-      {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 glass-strong border-t border-slate-800/60 pb-[env(safe-area-inset-bottom)]">
-        <div className="grid grid-cols-9">
-          {NAV.map((n) => (
-            <button
-              key={n.id}
-              onClick={() => setTab(n.id)}
-              className={`flex flex-col items-center justify-center py-2.5 gap-0.5 transition ${tab === n.id ? "text-amber-400" : "text-slate-500"}`}
-            >
-              <span className="text-xl leading-none">{n.icon}</span>
-              <span className="text-[9px] font-bold">{tr(n.key)}</span>
-            </button>
-          ))}
+      {/* Mobile "More" sheet: the tabs that don't fit in the 5-slot bar */}
+      {moreOpen && (
+        <div className="md:hidden fixed inset-0 z-30" role="presentation">
+          <button
+            type="button"
+            className="absolute inset-0 w-full h-full bg-black/60"
+            onClick={() => setMoreOpen(false)}
+            aria-label={tr("navMoreClose")}
+            tabIndex={-1}
+          />
+          <div
+            id="tm-more-sheet"
+            role="dialog"
+            aria-label={tr("navMore")}
+            className="absolute inset-x-0 bottom-0 glass-strong rounded-t-3xl border-t border-slate-800/60 p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] slide-up"
+          >
+            <div className="grid grid-cols-2 gap-3">
+              {MOBILE_MORE.map((n, i) => (
+                <button
+                  key={n.id}
+                  type="button"
+                  autoFocus={i === 0}
+                  onClick={() => go(n.id)}
+                  aria-current={tab === n.id ? "page" : undefined}
+                  className={`min-h-[56px] flex items-center gap-3 px-4 rounded-2xl border text-base font-bold transition ${
+                    tab === n.id
+                      ? "bg-amber-500 text-slate-900 border-amber-500 glow-amber"
+                      : "bg-slate-800/80 border-slate-700 text-slate-200 active:bg-slate-700"
+                  }`}
+                >
+                  <span className="text-2xl leading-none" aria-hidden="true">{n.icon}</span>
+                  {tr(n.key)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile bottom nav: 5 slots, 56px tall targets, 12px labels (gloves) */}
+      <nav
+        aria-label={tr("navMain")}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 glass-strong border-t border-slate-800/60 pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5">
+          {MOBILE_MAIN.map((id) => NAV.find((n) => n.id === id)!).map((n) => {
+            const active = tab === n.id && !moreOpen;
+            return (
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => go(n.id)}
+                aria-current={active ? "page" : undefined}
+                className={`min-h-[56px] flex flex-col items-center justify-center py-2 gap-1 transition ${active ? "text-amber-400" : "text-slate-400"}`}
+              >
+                <span className="text-2xl leading-none" aria-hidden="true">{n.icon}</span>
+                <span className="text-xs font-bold leading-tight">{tr(n.key)}</span>
+              </button>
+            );
+          })}
+          {(() => {
+            const inMore = MOBILE_MORE.some((n) => n.id === tab);
+            const active = moreOpen || inMore;
+            return (
+              <button
+                type="button"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                aria-controls="tm-more-sheet"
+                aria-current={inMore && !moreOpen ? "page" : undefined}
+                className={`min-h-[56px] flex flex-col items-center justify-center py-2 gap-1 transition ${active ? "text-amber-400" : "text-slate-400"}`}
+              >
+                <span className="text-2xl leading-none" aria-hidden="true">☰</span>
+                <span className="text-xs font-bold leading-tight">{tr("navMore")}</span>
+              </button>
+            );
+          })()}
         </div>
       </nav>
     </div>
