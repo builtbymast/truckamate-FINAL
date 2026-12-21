@@ -59,7 +59,25 @@ export default function Weather({ lang }: { lang: Lang }) {
       {data && (
         <>
           <p className="text-xs text-slate-500 mb-3">
-            {tr("refreshed")}: {updated?.toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" })} · Live data — Open-Meteo
+            {tr("refreshed")}: {updated?.toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" })} · Live data —{" "}
+            <a
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-slate-600 hover:text-amber-300"
+            >
+              Open-Meteo.com
+            </a>{" "}
+            (
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-slate-600 hover:text-amber-300"
+            >
+              CC BY 4.0
+            </a>
+            )
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {WEATHER_POINTS.map((p) => {

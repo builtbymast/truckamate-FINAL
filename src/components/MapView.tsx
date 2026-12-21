@@ -19,6 +19,15 @@ interface AlertPin {
 
 type LayerKey = "rest" | "hvss" | "public" | "alerts";
 
+// CARTO Dark Matter tiles. CARTO now asks for a free API key on every request
+// (carto.com/basemaps/apikey). Set VITE_CARTO_BASEMAPS_KEY in Vercel to use the
+// keyed endpoint. Without it we keep the old URL, so nothing changes until the key is added.
+function cartoTileUrl(): string {
+  const key = import.meta.env.VITE_CARTO_BASEMAPS_KEY?.trim();
+  if (!key) return "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+  return `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(key)}`;
+}
+
 const FAC_ICONS: Record<string, string> = {
   fuel24: "⛽", showers: "🚿", food: "🍔", parking: "🅿️", mechanics: "🔧",
 };
@@ -55,7 +64,7 @@ export default function MapView({ lang }: { lang: Lang }) {
     if (!divRef.current || mapRef.current) return;
     const map = L.map(divRef.current, { zoomControl: true, attributionControl: true })
       .setView([-28.5, 134.5], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    L.tileLayer(cartoTileUrl(), {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
       maxZoom: 18,
     }).addTo(map);
