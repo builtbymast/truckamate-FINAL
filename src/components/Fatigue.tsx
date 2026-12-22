@@ -99,7 +99,7 @@ export default function Fatigue({ lang }: { lang: Lang }) {
               state={dayState}
             />
           </div>
-          <p className="text-[11px] text-slate-500 mt-3">{tr("ewdNote")}</p>
+          <p className="text-xs text-slate-500 mt-3">{tr("ewdNote")}</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ function StatusPill({ status, tr }: { status: string; tr: (k: string) => string 
     off: { cls: "bg-slate-600/30 text-slate-400 border-slate-600", key: "offDuty" },
   };
   const m = map[status];
-  return <span className={`text-[11px] font-black px-3 py-1.5 rounded-full border ${m.cls} ${status === "work" ? "pulse-soft" : ""}`}>{tr(m.key)}</span>;
+  return <span className={`text-xs font-black px-3 py-1.5 rounded-full border ${m.cls} ${status === "work" ? "pulse-soft" : ""}`}>{tr(m.key)}</span>;
 }
 
 function ArcGauge({ label, value, sub, pct, state }: { label: string; value: string; sub: string; pct: number; state: string }) {
@@ -169,8 +169,8 @@ function ArcGauge({ label, value, sub, pct, state }: { label: string; value: str
           {value}
         </div>
       </div>
-      <div className="text-[10px] font-black tracking-wider text-slate-400 uppercase mt-1.5">{label}</div>
-      <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">{sub}</p>
+      <div className="text-xs font-black tracking-wider text-slate-400 uppercase mt-1.5">{label}</div>
+      <p className="text-xs text-slate-500 mt-0.5 leading-snug">{sub}</p>
     </div>
   );
 }

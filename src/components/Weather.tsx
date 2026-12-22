@@ -79,10 +79,10 @@ export default function Weather({ lang }: { lang: Lang }) {
                     <h3 className="font-black text-white text-sm">{p.name}</h3>
                     <span className="text-2xl">{meta.icon}</span>
                   </div>
-                  <p className="text-[10px] text-slate-500 font-semibold">{p.corridor}</p>
+                  <p className="text-xs text-slate-500 font-semibold">{p.corridor}</p>
                   <div className="mt-2 text-3xl font-black text-white tabular-nums">{Math.round(w.temp)}°</div>
                   <p className="text-xs text-slate-400">{meta.desc}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
                     <span className={`rounded-full px-2 py-0.5 border ${windy ? "border-amber-500/60 text-amber-300" : "border-slate-700 text-slate-400"}`}>
                       💨 {Math.round(w.wind)} km/h (gust {Math.round(w.gust)})
                     </span>
@@ -90,7 +90,7 @@ export default function Weather({ lang }: { lang: Lang }) {
                       <span className="rounded-full px-2 py-0.5 border border-sky-500/50 text-sky-300">🌧️ {w.rain} mm</span>
                     )}
                   </div>
-                  {windy && <p className="text-[10px] text-amber-400 font-black mt-2">⚠️ High-sided vehicles take care</p>}
+                  {windy && <p className="text-xs text-amber-400 font-black mt-2">⚠️ High-sided vehicles take care</p>}
                 </div>
               );
             })}

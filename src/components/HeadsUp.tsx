@@ -95,7 +95,7 @@ export default function HeadsUp({ lang, openAccount }: { lang: Lang; openAccount
             <button
               key={a.id}
               onClick={() => setType(a.id)}
-              className={`whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs font-black border transition ${
+              className={`whitespace-nowrap min-h-12 px-3.5 py-2.5 rounded-xl text-xs font-black border transition ${
                 type === a.id ? "bg-amber-500 text-slate-900 border-amber-500" : "bg-slate-900/60 text-slate-300 border-slate-700 hover:border-amber-500/50"
               }`}
             >
@@ -137,7 +137,7 @@ export default function HeadsUp({ lang, openAccount }: { lang: Lang; openAccount
         >
           {session ? `📢 ${tr("postAlert")}` : `🔑 ${tr("loginToPost")}`}
         </button>
-        <p className="text-[11px] text-slate-500 mt-2">{tr("alertNote")}</p>
+        <p className="text-xs text-slate-500 mt-2">{tr("alertNote")}</p>
       </div>
 
       {/* Feed */}
@@ -157,17 +157,17 @@ export default function HeadsUp({ lang, openAccount }: { lang: Lang; openAccount
               <div className="text-3xl shrink-0">{meta.icon}</div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-black tracking-wide text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-full px-2 py-0.5">{meta.label}</span>
-                  <span className="text-[10px] text-slate-500 font-bold">{ago(a.t)}</span>
+                  <span className="text-xs font-black tracking-wide text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-full px-2 py-0.5">{meta.label}</span>
+                  <span className="text-xs text-slate-500 font-bold">{ago(a.t)}</span>
                 </div>
                 <div className="font-black text-white mt-1">📍 {a.location}</div>
                 <p className="text-sm text-slate-300 leading-snug">{a.message}</p>
                 <div className="flex items-center gap-3 mt-2">
-                  <span className="text-[11px] text-slate-500 font-semibold">— {a.name}</span>
+                  <span className="text-xs text-slate-500 font-semibold">— {a.name}</span>
                   <button
                     onClick={() => confirm(a.id)}
                     disabled={!session || confirmed[a.id]}
-                    className={`text-[11px] font-black rounded-full px-3 py-1 border transition ${
+                    className={`min-h-12 text-sm font-black rounded-full px-4 py-2 border transition ${
                       confirmed[a.id]
                         ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
                         : "bg-slate-900/60 border-slate-700 text-slate-300 hover:border-emerald-500/50 disabled:opacity-40"

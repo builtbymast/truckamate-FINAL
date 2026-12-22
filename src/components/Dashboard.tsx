@@ -43,7 +43,7 @@ export default function Dashboard({ lang, go }: { lang: Lang; go: (t: Tab) => vo
             <div>
               <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 mb-3">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-soft" />
-                <span className="text-[10px] font-black tracking-widest text-slate-300">EVERY TRUCKIE'S CO-PILOT</span>
+                <span className="text-xs font-black tracking-widest text-slate-300">EVERY TRUCKIE'S CO-PILOT</span>
               </div>
               <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-none">
                 <span className="text-white">{greet}, </span>
@@ -54,7 +54,7 @@ export default function Dashboard({ lang, go }: { lang: Lang; go: (t: Tab) => vo
             </div>
             <div className="text-end glass rounded-2xl px-4 py-3">
               <div className="text-3xl md:text-4xl font-black grad-text tabular-nums leading-none">{clock}</div>
-              <div className="text-[11px] text-slate-400 font-semibold mt-1">{date}</div>
+              <div className="text-xs text-slate-400 font-semibold mt-1">{date}</div>
             </div>
           </div>
 
@@ -134,9 +134,9 @@ function GlanceCard({ icon, label, value, sub, tone, onClick }: {
   return (
     <button onClick={onClick} className={`text-start glass border ${ring} rounded-2xl p-4 hover:border-amber-500/50 active:scale-[0.98] transition`}>
       <div className="text-xl mb-1.5">{icon}</div>
-      <div className="text-[10px] font-black tracking-wider text-slate-500 uppercase">{label}</div>
+      <div className="text-xs font-black tracking-wider text-slate-500 uppercase">{label}</div>
       <div className="text-lg font-black text-white mt-0.5 leading-tight">{value}</div>
-      <div className="text-[10px] text-slate-500 mt-1">{sub}</div>
+      <div className="text-xs text-slate-500 mt-1">{sub}</div>
     </button>
   );
 }
