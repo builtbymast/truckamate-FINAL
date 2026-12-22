@@ -117,19 +117,23 @@ body::before {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6) !important;
 }
 .leaflet-popup-tip { background: #101828 !important; border: 1px solid #334155; }
-.leaflet-popup-close-button { color: #64748b !important; font-size: 18px !important; }
+.leaflet-popup-close-button { color: #94a3b8 !important; font-size: 22px !important; width: 48px !important; height: 48px !important; line-height: 48px !important; }
 .tm-pop { font-size: 12.5px; line-height: 1.5; min-width: 170px; }
 .tm-pop b { color: #fff; font-size: 13px; }
-.tm-pop .tm-dim { color: #94a3b8; font-size: 11px; }
+.tm-pop .tm-dim { color: #94a3b8; font-size: 12px; }
 .tm-pop a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
 .leaflet-control-zoom a {
   background: #101828 !important;
   color: #e2e8f0 !important;
   border-color: #334155 !important;
+  width: 48px !important;
+  height: 48px !important;
+  line-height: 48px !important;
+  font-size: 22px !important;
 }
 .leaflet-control-attribution {
   background: rgba(12, 18, 32, 0.8) !important;
-  color: #475569 !important;
-  font-size: 9px !important;
+  color: #94a3b8 !important;
+  font-size: 12px !important;
 }
-.leaflet-control-attribution a { color: #64748b !important; }
+.leaflet-control-attribution a { color: #cbd5e1 !important; }
