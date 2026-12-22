@@ -41,7 +41,7 @@ export default function Account({
             <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-4 mb-4">
               <div className="text-2xl font-black text-amber-400">{session.name}</div>
               <div className="text-xs text-slate-500 font-bold">@{session.handle}</div>
-              <div className="text-[11px] text-emerald-400 font-bold mt-1">● {tr("loggedIn")}</div>
+              <div className="text-xs text-emerald-400 font-bold mt-1">● {tr("loggedIn")}</div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -60,7 +60,7 @@ export default function Account({
                 ☁️⬇ {tr("syncPull")}
               </button>
             </div>
-            <p className="text-[11px] text-slate-500 mt-3 leading-relaxed">{tr("syncNote")}</p>
+            <p className="text-xs text-slate-500 mt-3 leading-relaxed">{tr("syncNote")}</p>
 
             <button
               onClick={() => { logout(); onSession(null); }}
@@ -115,7 +115,7 @@ export default function Account({
             >
               {busy ? "…" : mode === "login" ? `🔓 ${tr("login")}` : `🚛 ${tr("register")}`}
             </button>
-            <p className="text-[11px] text-slate-500 mt-3 leading-relaxed">{tr("accountNote")}</p>
+            <p className="text-xs text-slate-500 mt-3 leading-relaxed">{tr("accountNote")}</p>
           </div>
         )}
 

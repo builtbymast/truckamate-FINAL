@@ -15,14 +15,14 @@ export default function Loads({ lang }: { lang: Lang }) {
           <div key={c.combo} className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 hover:border-amber-500/40 transition slide-up">
             <TruckSil combo={c.combo} />
             <h3 className="font-black text-white mt-3">{c.combo}</h3>
-            <p className="text-[11px] text-slate-500">Max length {c.length}</p>
+            <p className="text-xs text-slate-500">Max length {c.length}</p>
             <div className="flex gap-3 mt-3">
               <div className="flex-1 bg-slate-900/70 rounded-xl px-3 py-2 border border-slate-700/60">
-                <div className="text-[9px] font-black text-slate-500 tracking-wider">GML</div>
+                <div className="text-xs font-black text-slate-500 tracking-wider">GML</div>
                 <div className="text-xl font-black text-white">{c.gml}</div>
               </div>
               <div className="flex-1 bg-amber-500/10 rounded-xl px-3 py-2 border border-amber-500/40">
-                <div className="text-[9px] font-black text-amber-400/80 tracking-wider">HML</div>
+                <div className="text-xs font-black text-amber-400/80 tracking-wider">HML</div>
                 <div className="text-xl font-black text-amber-300">{c.hml}</div>
               </div>
             </div>
@@ -87,10 +87,10 @@ export default function Loads({ lang }: { lang: Lang }) {
             <div key={w.name} className="bg-red-500/5 border border-red-500/25 rounded-2xl p-3.5 slide-up">
               <div className="flex items-start justify-between gap-2">
                 <h4 className="font-black text-white text-sm leading-snug">{w.name}</h4>
-                <span className="shrink-0 text-[10px] font-black bg-red-500/15 text-red-300 border border-red-500/40 rounded-lg px-2 py-0.5">{w.state}</span>
+                <span className="shrink-0 text-xs font-black bg-red-500/15 text-red-300 border border-red-500/40 rounded-lg px-2 py-0.5">{w.state}</span>
               </div>
               <p className="text-xs text-slate-400 mt-1">🛣️ {w.road}</p>
-              <p className="text-[11px] text-slate-500">{w.note}</p>
+              <p className="text-xs text-slate-500">{w.note}</p>
             </div>
           ))}
         </div>
@@ -101,21 +101,21 @@ export default function Loads({ lang }: { lang: Lang }) {
             <div key={w.name} className="bg-emerald-500/5 border border-emerald-500/25 rounded-2xl p-3.5 slide-up">
               <div className="flex items-start justify-between gap-2">
                 <h4 className="font-black text-white text-sm leading-snug">{w.name}</h4>
-                <span className="shrink-0 text-[10px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 rounded-lg px-2 py-0.5">{w.state}</span>
+                <span className="shrink-0 text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 rounded-lg px-2 py-0.5">{w.state}</span>
               </div>
               <p className="text-xs text-slate-400 mt-1">🛣️ {w.road}</p>
-              <p className="text-[11px] text-slate-500">{w.note}</p>
+              <p className="text-xs text-slate-500">{w.note}</p>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${w.lat},${w.lon}`}
                 target="_blank" rel="noreferrer"
-                className="inline-block mt-2 text-[11px] font-black text-sky-300 bg-sky-500/10 border border-sky-500/40 rounded-xl px-3 py-1 hover:bg-sky-500/20 transition"
+                className="inline-flex items-center min-h-12 mt-2 text-sm font-black text-sky-300 bg-sky-500/10 border border-sky-500/40 rounded-xl px-4 py-2 hover:bg-sky-500/20 transition"
               >
                 🗺️ Navigate (when parked)
               </a>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-slate-500 mt-3">More 24/7 sites in the GoWeigh &amp; Netweigh networks — goweigh.com.au / netweigh.com.au.</p>
+        <p className="text-xs text-slate-500 mt-3">More 24/7 sites in the GoWeigh &amp; Netweigh networks — goweigh.com.au / netweigh.com.au.</p>
       </div>
     </div>
   );

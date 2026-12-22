@@ -71,7 +71,7 @@ export default function RestStops({ lang }: { lang: Lang }) {
       {pos && (
         <p className="text-xs text-emerald-400 font-semibold mb-2">
           ✅ {tr("sortedByDistance")} · {pos.lat.toFixed(3)}, {pos.lon.toFixed(3)}
-          <button onClick={() => setPos(null)} className="ms-2 text-slate-400 underline">{tr("clear")}</button>
+          <button onClick={() => setPos(null)} className="ms-2 inline-flex items-center min-h-12 px-3 text-slate-400 underline">{tr("clear")}</button>
         </p>
       )}
 
@@ -80,7 +80,7 @@ export default function RestStops({ lang }: { lang: Lang }) {
           <button
             key={h}
             onClick={() => setHwy(h)}
-            className={`whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs font-black border transition ${
+            className={`whitespace-nowrap min-h-12 px-3.5 py-2.5 rounded-xl text-xs font-black border transition ${
               hwy === h ? "bg-amber-500 text-slate-900 border-amber-500" : "bg-slate-800/60 text-slate-300 border-slate-700 hover:border-amber-500/50"
             }`}
           >
@@ -97,19 +97,19 @@ export default function RestStops({ lang }: { lang: Lang }) {
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-black text-white leading-snug">{s.name}</h3>
               <div className="shrink-0 flex flex-col items-end gap-1">
-                <span className="text-[10px] font-black bg-slate-700 text-amber-300 rounded-lg px-2 py-1">{s.state}</span>
+                <span className="text-xs font-black bg-slate-700 text-amber-300 rounded-lg px-2 py-1">{s.state}</span>
                 {s.dist != null && (
-                  <span className={`text-[11px] font-black rounded-lg px-2 py-1 ${i === 0 ? "bg-emerald-500 text-slate-900" : "bg-slate-900 text-emerald-300 border border-emerald-500/40"}`}>
+                  <span className={`text-xs font-black rounded-lg px-2 py-1 ${i === 0 ? "bg-emerald-500 text-slate-900" : "bg-slate-900 text-emerald-300 border border-emerald-500/40"}`}>
                     {s.dist < 100 ? s.dist.toFixed(0) : Math.round(s.dist)} km
                   </span>
                 )}
               </div>
             </div>
             <p className="text-xs text-slate-400 mt-1">📍 {s.town} · {s.highway}</p>
-            <p className="text-[11px] text-slate-500">{s.km}</p>
+            <p className="text-xs text-slate-500">{s.km}</p>
             <div className="flex flex-wrap gap-1.5 mt-3">
               {s.facilities.map((f) => (
-                <span key={f} className="text-[10px] font-bold bg-slate-900/80 border border-slate-700 text-slate-300 rounded-full px-2.5 py-1">
+                <span key={f} className="text-xs font-bold bg-slate-900/80 border border-slate-700 text-slate-300 rounded-full px-2.5 py-1">
                   {FAC_META[f].icon} {tr(FAC_META[f].key)}
                 </span>
               ))}
@@ -118,7 +118,7 @@ export default function RestStops({ lang }: { lang: Lang }) {
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${TOWN_COORDS[s.town].lat},${TOWN_COORDS[s.town].lon}`}
                 target="_blank" rel="noreferrer"
-                className="inline-block mt-3 text-[11px] font-black text-sky-300 bg-sky-500/10 border border-sky-500/40 rounded-xl px-3 py-1.5 hover:bg-sky-500/20 transition"
+                className="inline-flex items-center min-h-12 mt-3 text-sm font-black text-sky-300 bg-sky-500/10 border border-sky-500/40 rounded-xl px-4 py-2 hover:bg-sky-500/20 transition"
               >
                 🗺️ {tr("navigate")}
               </a>
