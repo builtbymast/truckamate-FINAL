@@ -30,9 +30,16 @@ export default function Fatigue({ lang }: { lang: Lang }) {
   const breakState = stats.msToBreak <= 0 ? "red" : stats.msToBreak <= 30 * 60000 ? "amber" : "green";
   const dayState = stats.msLeft24 <= 0 ? "red" : stats.msLeft24 <= 60 * 60000 ? "amber" : "green";
 
+  // Every work limit (5.5h/8h/11h/24h, or the BFM ones) plus the 7-hour rest deadline.
+  const nextLeft = stats.next ? stats.next.msLeft : Infinity;
+  const restLeft = stats.longRestBy !== null ? stats.longRestBy - now : Infinity;
+  const limitState =
+    nextLeft <= 0 || restLeft <= 0 ? "red" :
+    nextLeft <= 30 * 60000 || restLeft <= 60 * 60000 ? "amber" : "green";
+
   const banner =
-    breakState === "red" || dayState === "red" ? { cls: "bg-red-500/15 border-red-500/50 text-red-300", txt: tr("breakOverdue"), icon: "🚨" } :
-    breakState === "amber" || dayState === "amber" ? { cls: "bg-amber-500/15 border-amber-500/50 text-amber-300", txt: tr("limitClose"), icon: "⚠️" } :
+    breakState === "red" || dayState === "red" || limitState === "red" ? { cls: "bg-red-500/15 border-red-500/50 text-red-300", txt: tr("breakOverdue"), icon: "🚨" } :
+    breakState === "amber" || dayState === "amber" || limitState === "amber" ? { cls: "bg-amber-500/15 border-amber-500/50 text-amber-300", txt: tr("limitClose"), icon: "⚠️" } :
     { cls: "bg-emerald-500/10 border-emerald-500/40 text-emerald-300", txt: tr("allGood"), icon: "👍" };
 
   return (
@@ -103,6 +110,37 @@ export default function Fatigue({ lang }: { lang: Lang }) {
         </div>
       </div>
 
+      {/* Every work limit, tightest first */}
+      <section aria-labelledby="limits-title" className="glass border border-slate-700/60 rounded-2xl p-5 mb-4">
+        <h3 id="limits-title" className="text-xs font-black tracking-widest text-slate-400 mb-3">{tr("limitsTitle")}</h3>
+        <ul className="space-y-2">
+          {[...stats.windows].sort((a, b) => a.msLeft - b.msLeft).map((w) => {
+            const isNext = stats.next !== null && w.periodMin === stats.next.periodMin;
+            const over = w.msLeft <= 0;
+            const close = !over && w.msLeft <= 30 * 60000;
+            return (
+              <li key={w.periodMin}
+                className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm border ${
+                  over ? "border-red-500/50 bg-red-500/10" : close ? "border-amber-500/50 bg-amber-500/10" : isNext ? "border-slate-600 bg-slate-800/60" : "border-transparent"
+                }`}>
+                <span className="text-slate-300">
+                  <span className="font-black text-white">{fmtMins(w.maxWorkMin)}</span> {tr("workInAny")} <span className="font-black text-white">{fmtMins(w.periodMin)}</span>
+                </span>
+                <span className={`font-black tabular-nums ${over ? "text-red-400" : close ? "text-amber-300" : "text-emerald-300"}`}>
+                  {over ? `${tr("overBy")} ${fmtDur(-w.msLeft)}` : `${fmtDur(w.msLeft)} ${tr("timeLeft")}`}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className={`mt-3 text-sm font-bold ${restLeft <= 0 ? "text-red-400" : restLeft <= 60 * 60000 ? "text-amber-300" : "text-slate-300"}`}>
+          {stats.longRestBy !== null
+            ? `${tr("longRestBy")} ${new Date(stats.longRestBy).toLocaleString(lang === "en" ? "en-AU" : undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}`
+            : tr("longRestUnknown")}
+        </p>
+        <p className="text-xs text-slate-400 mt-2">{tr("limitsNote")}</p>
+      </section>
+
       {/* Official tables */}
       <div className="grid lg:grid-cols-2 gap-4">
         <RuleTable title={`📘 ${tr("standardHours")} — solo`} rows={STANDARD_SOLO} tr={tr} active={ruleset === "standard"} />
@@ -119,6 +157,13 @@ export default function Fatigue({ lang }: { lang: Lang }) {
       </div>
     </div>
   );
+}
+
+// 315 -> "5h 15m", 480 -> "8h"
+function fmtMins(mins: number): string {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
 }
 
 function StatusPill({ status, tr }: { status: string; tr: (k: string) => string }) {

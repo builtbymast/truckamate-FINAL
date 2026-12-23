@@ -1,7 +1,7 @@
 import { RULESETS } from "./data";
+import { WORK_WINDOWS, windowStatus, tightest, longRestDeadline, type Ev, type EvType, type WindowStatus } from "./lib/fatigueRules";
 
-export type EvType = "work" | "rest" | "off";
-export interface Ev { t: number; type: EvType }
+export type { Ev, EvType, WindowStatus };
 export type RulesetKey = keyof typeof RULESETS;
 
 const KEY = "tm_fatigue_events";
@@ -26,6 +26,9 @@ export interface Stats {
   workIn24Ms: number;         // total work in trailing 24h
   msToBreak: number;          // time of work remaining before 15-min break due
   msLeft24: number;           // work time remaining in 24h window
+  windows: WindowStatus[];    // every solo work limit (e.g. 5.5h, 8h, 11h, 24h for standard)
+  next: WindowStatus | null;  // the limit that bites first
+  longRestBy: number | null;  // latest start for the next 7h rest, if the log shows the last one
 }
 
 const M15 = 15 * 60 * 1000;
@@ -57,7 +60,12 @@ export function computeStats(events: Ev[], now: number, ruleset: RulesetKey): St
     if (b > a) w24 += b - a;
   }
 
+  const windows = windowStatus(events, now, WORK_WINDOWS[ruleset]);
+
   return {
+    windows,
+    next: tightest(windows),
+    longRestBy: longRestDeadline(events, now),
     status,
     workSinceBreakMs: acc,
     workIn24Ms: w24,

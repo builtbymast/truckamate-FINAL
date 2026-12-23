@@ -73,6 +73,13 @@ const en: Dict = {
   inAnyPeriod: "In any period of",
   viewTable: "Official limits table",
   ewdNote: "Keep your written work diary or EWD — that's the legal record.",
+  limitsTitle: "YOUR WORK LIMITS RIGHT NOW",
+  workInAny: "work in any",
+  timeLeft: "left",
+  overBy: "Over by",
+  longRestBy: "Start your 7-hour rest by",
+  longRestUnknown: "Log a 7-hour rest and we'll show when the next one is due.",
+  limitsNote: "Breaks under 15 minutes count as work. Times assume you start or keep working now. A guide only.",
   // Account & sync
   account: "Driver Account",
   login: "Log in",
