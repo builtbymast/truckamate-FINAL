@@ -4,7 +4,7 @@ Every dataset, feed and map service TruckaMate uses, with its licence. See guard
 
 **Status key:** ✅ licence checked and OK · ⚠️ needs action before a paid launch · ❌ don't ingest
 
-Last reviewed: 22 December 2026.
+Last reviewed: 23 December 2026.
 
 ---
 
@@ -51,12 +51,23 @@ The in-app footer must credit every state source shown, e.g. "Rest area data © 
 | State | Dataset | Publisher | Licence | Verdict |
 |---|---|---|---|---|
 | VIC | [Rest Area](https://discover.data.vic.gov.au/dataset/rest-area) (CSV, GeoJSON, Esri REST) | Department of Transport and Planning | CC BY 4.0 | ✅ OK to ingest. Last updated Aug 2021, so check that sites are still open. |
-| VIC | [Truck Rest Areas](https://discover.data.vic.gov.au/dataset/truck-rest-areas) (sites that fit 36.5 m A-doubles) | Department of Transport and Planning | Not stated on the resource page | ⚠️ Check the licence on the dataset page before using |
-| TAS | [Roadside Stops (State Owned)](https://catalogue.data.infrastructure.gov.au/dataset/rest-areas-state-maintained-tas) on theLIST: rest areas, heavy vehicle parking, lookouts | Department of State Growth | The National Freight Data Hub lists CC BY 3.0 AU, but data.gov.au says "Not Specified" | ⚠️ Confirm on theLIST metadata before ingesting. Data is from 2017. |
-| NT | [Road rest stops in NT](https://nt.gov.au/driving/safety/road-rest-stops-in-nt) (an HTML table on a web page) | NT Government | Licence not specified | ❌ Don't scrape. Ask the department for a CC BY extract, or use the National Freight Data Hub API if it covers NT under an open licence. |
+| VIC | [Truck Rest Areas](https://discover.data.vic.gov.au/dataset/truck-rest-areas) (sites that fit 36.5 m A-doubles) | Department of Transport and Planning | The [ArcGIS Hub resource](https://discover.data.vic.gov.au/dataset/truck-rest-areas/resource/a7abdf3e-729d-46cd-b2aa-5a7f1d062474) says CC BY 4.0; the dataset metadata page still says "coming soon" (checked 22 Dec 2026) | ⚠️ Check the licence on the dataset page before using |
+| TAS | [Roadside Stops (State Owned)](https://catalogue.data.infrastructure.gov.au/dataset/rest-areas-state-maintained-tas) on theLIST: rest areas, heavy vehicle parking, lookouts | Department of State Growth | The National Freight Data Hub lists CC BY 3.0 AU, but data.gov.au says "Not Specified", and the State Growth ArcGIS service (`data.stategrowth.tas.gov.au/ags/rest/services/PUBLIC/ROADSIDESTOPS/MapServer`) has blank copyright text (checked 23 Dec 2026) | ⚠️ Confirm on theLIST metadata before ingesting. Data is from 2017. |
+| NT | [Road rest stops in NT](https://nt.gov.au/driving/safety/road-rest-stops-in-nt) (an HTML table on a web page: 43 stops on the Stuart, Barkly and Victoria highways, given as distances between towns, no coordinates) | NT Government | Licence not specified. The NFDH copy also says "Licence not specified". Nothing on [data.nt.gov.au](https://data.nt.gov.au/dataset?q=rest+area) (checked 23 Dec 2026) | ❌ Don't scrape. Ask the department for a CC BY extract, or use the National Freight Data Hub API if it covers NT under an open licence. |
 | All | [National Freight Data Hub rest areas](https://datahub.freightaustralia.gov.au/explore/interactives/Rest%20area%20location%20and%20facilities) (all states, harmonised) | Department of Infrastructure | Each state keeps its own licence | ⚠️ Possibly the easiest single source. Check the API terms and licence for each state. |
 
-## 5. Never ingest
+## 5. Weighbridge candidates (roadmap Step 5, researched, not ingested)
+
+The `weighbridges` table has 0 rows. These are public, trade-licensed weighbridges drivers can pay to use to check their own mass, not enforcement sites.
+
+| Dataset | Publisher | Licence | Verdict |
+|---|---|---|---|
+| [Public Weighbridge Locations](https://data.gov.au/data/dataset/public-weighbridge-locations) (.xlsx, national, updated Oct 2025) | National Measurement Institute | CC BY 2.5 AU | ✅ OK to ingest. May hold addresses rather than coordinates, so it may need geocoding with a licensed geocoder. Attribution: "Weighbridge data © Commonwealth of Australia (National Measurement Institute), CC BY 2.5 AU". |
+| [Public Weighbridge List](https://data.gov.au/data/dataset/public-weighbridge-list) (2019, csv-geo-au) | National Measurement Institute | CC BY 2.5 AU | ⚠️ Stale, but has coordinates. Could fill in coordinates where licence numbers match the 2025 list. |
+| [Sunshine Coast council weighbridges](https://data.sunshinecoast.qld.gov.au/datasets/weighbridge/about) (7 sites) | Sunshine Coast Council | CC BY 3.0 | ✅ OK, local only. |
+| [NFDH weighbridge / weigh-in-motion sites](https://catalogue.data.infrastructure.gov.au/dataset/find-a-public-weighbridge-weigh-in-motion-site-locations) | Department of Infrastructure | Licence not specified | ❌ Don't use. Use the data.gov.au copy instead. |
+
+## 6. Never ingest
 
 - Speed or red-light camera locations (guardrail D, needs legal review).
 - Any dataset with no stated licence, or with "personal use only" or "non-commercial" terms.
