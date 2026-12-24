@@ -4,6 +4,9 @@ import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  publicAlert, confirmAlert, loginLockedFor, recordLoginFail, clearLoginFails,
+} from "../api/_lib/alerts.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DB_PATH = join(__dirname, "db.json");
@@ -60,9 +63,13 @@ app.post("/api/auth/login", (req, res) => {
   const { handle, password } = req.body || {};
   const h = String(handle || "").trim().toLowerCase();
   const user = db.users[h];
+  const mins = user ? loginLockedFor(db, h) : 0;
+  if (mins) return res.status(429).json({ error: `Too many wrong PINs. Try again in ${mins} min.` });
   if (!user || !verifyPassword(String(password || ""), user.pw)) {
+    if (user) { recordLoginFail(db, h); saveDb(db); }
     return res.status(401).json({ error: "Wrong handle or PIN" });
   }
+  clearLoginFails(db, h);
   const token = randomBytes(24).toString("hex");
   db.tokens[token] = h;
   saveDb(db);
@@ -95,7 +102,7 @@ function liveAlerts() {
 }
 
 app.get("/api/alerts", (req, res) => {
-  res.json(liveAlerts().slice().reverse());
+  res.json(liveAlerts().slice().reverse().map(publicAlert));
 });
 
 app.post("/api/alerts", auth, (req, res) => {
@@ -114,18 +121,20 @@ app.post("/api/alerts", auth, (req, res) => {
     name: db.users[req.handle].name,
     t: Date.now(),
     confirms: 0,
+    by: [],
   };
   liveAlerts().push(alert);
   saveDb(db);
-  res.json(alert);
+  res.json(publicAlert(alert));
 });
 
 app.post("/api/alerts/:id/confirm", auth, (req, res) => {
   const a = liveAlerts().find((x) => x.id === req.params.id);
   if (!a) return res.status(404).json({ error: "Alert gone" });
-  a.confirms = (a.confirms || 0) + 1;
+  const r = confirmAlert(a, req.handle);
+  if (r.status !== 200) return res.status(r.status).json({ error: r.error });
   saveDb(db);
-  res.json(a);
+  res.json(publicAlert(a));
 });
 
 // ─── Live WA FuelWatch (public RSS, no key needed) ──────────────────────────

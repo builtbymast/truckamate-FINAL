@@ -9,7 +9,6 @@ interface Alert {
   type: string;
   message: string;
   location: string;
-  handle: string;
   name: string;
   t: number;
   confirms: number;

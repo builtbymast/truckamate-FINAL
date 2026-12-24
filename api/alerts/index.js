@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { getDb, putDb, authed } from "../_lib/store.js";
+import { publicAlert } from "../_lib/alerts.js";
 
 const ALERT_TTL = 12 * 3600 * 1000;
 const TYPES = new Set(["checking", "crash", "roadworks", "weather", "hazard", "info"]);
@@ -9,7 +10,8 @@ export default async function handler(req, res) {
   db.alerts = (db.alerts || []).filter((a) => Date.now() - a.t < ALERT_TTL);
 
   if (req.method === "GET") {
-    return res.json(db.alerts.slice().reverse());
+    // Never send handles: a handle is the driver's login name.
+    return res.json(db.alerts.slice().reverse().map(publicAlert));
   }
 
   if (req.method === "POST") {
@@ -27,11 +29,11 @@ export default async function handler(req, res) {
       type, message: msg, location: loc,
       ...(hasGps ? { lat: nlat, lon: nlon } : {}),
       handle, name: db.users[handle].name,
-      t: Date.now(), confirms: 0,
+      t: Date.now(), confirms: 0, by: [],
     };
     db.alerts.push(alert);
     await putDb(db);
-    return res.json(alert);
+    return res.json(publicAlert(alert));
   }
 
   res.status(405).json({ error: "GET or POST only" });
