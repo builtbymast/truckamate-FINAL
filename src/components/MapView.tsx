@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import { Lang, t } from "../i18n";
 import { SectionHead } from "../App";
 import { REST_STOPS, TOWN_COORDS, WEIGHBRIDGES, ALERT_TYPES } from "../data";
+import { escapeHtml } from "../lib/escapeHtml";
 
 interface AlertPin {
   id: string;
@@ -119,7 +120,8 @@ export default function MapView({ lang }: { lang: Lang }) {
             const meta = ALERT_TYPES.find((x) => x.id === a.type) ?? ALERT_TYPES[5];
             L.marker([a.lat, a.lon], { icon: pin(meta.icon, "#a855f7") })
               .bindPopup(
-                `<div class="tm-pop"><b>${meta.icon} ${meta.label}</b><br/><span style="color:#e9d5ff;font-weight:700">📍 ${a.location}</span><br/>${a.message}<br/><span class="tm-dim">— ${a.name} · ${ago(a.t)}${a.confirms ? ` · 👍 ${a.confirms}` : ""}</span></div>`
+                // location, message and name are typed by drivers: escape them so nobody can inject script
+                `<div class="tm-pop"><b>${meta.icon} ${meta.label}</b><br/><span style="color:#e9d5ff;font-weight:700">📍 ${escapeHtml(a.location)}</span><br/>${escapeHtml(a.message)}<br/><span class="tm-dim">— ${escapeHtml(a.name)} · ${ago(Number(a.t))}${Number(a.confirms) > 0 ? ` · 👍 ${Number(a.confirms)}` : ""}</span></div>`
               )
               .addTo(lg);
           }
