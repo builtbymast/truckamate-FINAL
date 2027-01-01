@@ -125,6 +125,25 @@ const en: Dict = {
   weighChip: "Weighbridges",
   attachGps: "Attach my GPS",
   gpsAttached: "GPS attached",
+  // Official rest areas (Supabase stops_geo)
+  officialStopsTitle: "Official rest areas near you",
+  officialStopsSub: "From state road agency open data. Nearest first, straight-line distance.",
+  officialStopsNeedGps: "Tap \"Near me\" to see official rest areas close by.",
+  officialStopsLoading: "Finding rest areas near you…",
+  officialStopsError: "Couldn't load official rest areas. The list below still works.",
+  officialStopsNone: "No official rest areas on record within 150 km. Check the list below.",
+  officialStopsAmenities: "On record here",
+  officialStopsNoAmenities: "Facilities not on record. Ring ahead if you need them.",
+  officialStopsCredit: "Data:",
+  stopTypeRestArea: "Rest area",
+  stopTypeRoadhouse: "Roadhouse",
+  stopTypeTruckParking: "Truck parking",
+  amenTruckParking: "Truck parking",
+  amenToilets: "Toilets",
+  amenShower: "Shower",
+  amenWater: "Water",
+  amenFood: "Food",
+  amenFuel: "Fuel",
 };
 
 const pa: Dict = {

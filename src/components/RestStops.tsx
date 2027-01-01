@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Lang, t } from "../i18n";
 import { SectionHead } from "../App";
 import { REST_STOPS, HIGHWAYS, TOWN_COORDS, haversineKm } from "../data";
+import NearbyOfficialStops from "./NearbyOfficialStops";
 
 const FAC_META: Record<string, { icon: string; key: string }> = {
   fuel24: { icon: "⛽", key: "fuel24" },
@@ -74,6 +75,8 @@ export default function RestStops({ lang }: { lang: Lang }) {
           <button onClick={() => setPos(null)} className="ms-2 text-slate-400 underline">{tr("clear")}</button>
         </p>
       )}
+
+      <NearbyOfficialStops lang={lang} pos={pos} />
 
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-3">
         {HIGHWAYS.map((h) => (
