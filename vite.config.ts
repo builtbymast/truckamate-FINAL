@@ -29,16 +29,28 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg,ico}"],
         navigateFallback: "/index.html",
+        // Never answer an /api/ address with the app shell.
+        navigateFallbackDenylist: [/^\/api\//],
+        // On one bar of signal, give up on the network after 6s and show the last saved copy
+        // instead of a spinner that never ends.
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\.open-meteo\.com\/.*/,
             handler: "NetworkFirst",
-            options: { cacheName: "weather", expiration: { maxAgeSeconds: 3600 } },
+            options: {
+              cacheName: "weather",
+              networkTimeoutSeconds: 6,
+              expiration: { maxAgeSeconds: 3600, maxEntries: 20 },
+            },
           },
           {
             urlPattern: /\/api\/fuel\/.*/,
             handler: "NetworkFirst",
-            options: { cacheName: "fuel", expiration: { maxAgeSeconds: 3600 } },
+            options: {
+              cacheName: "fuel",
+              networkTimeoutSeconds: 6,
+              expiration: { maxAgeSeconds: 3600, maxEntries: 10 },
+            },
           },
         ],
       },
